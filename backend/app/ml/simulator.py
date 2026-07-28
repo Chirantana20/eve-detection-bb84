@@ -34,13 +34,23 @@ class SessionSimulator:
         self._classes = list(weights.keys())
         self._weights = list(weights.values())
         self._rng = random.Random(seed)
+        self._class_rows = {
+            label: self._df[self._df["label_name"] == label].reset_index(drop=True)
+            for label in self._classes
+        }
+        self._class_positions = {label: 0 for label in self._classes}
 
     def generate_session(self) -> tuple[dict, str]:
         """Pick one session, weighted by SIMULATION_CLASS_WEIGHTS.
         Returns (feature_dict, true_label)."""
         chosen_class = self._rng.choices(self._classes, weights=self._weights, k=1)[0]
-        candidates = self._df[self._df["label_name"] == chosen_class]
-        row = candidates.sample(1, random_state=self._rng.randint(0, 2**31)).iloc[0]
+        candidates = self._class_rows[chosen_class]
+        position = self._class_positions[chosen_class]
+        row = candidates.iloc[position]
+
+        # Advance before returning so the final row is never repeated forever.
+        # Modulo wraps each class back to its first held-out row indefinitely.
+        self._class_positions[chosen_class] = (position + 1) % len(candidates)
 
         features = {col: float(row[col]) for col in self._feature_cols}
         true_label = row["label_name"]
