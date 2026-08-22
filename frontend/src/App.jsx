@@ -3,6 +3,7 @@ import About from './pages/About.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import SessionDetail from './pages/SessionDetail.jsx'
 import Sessions from './pages/Sessions.jsx'
+import FaultLibrary from './pages/FaultLibrary.jsx'
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
           <NavLink end to="/">Dashboard</NavLink>
           <NavLink to="/sessions">Sessions</NavLink>
           <NavLink to="/about">About</NavLink>
+          <NavLink to="/fault-library">Fault Library</NavLink>
         </nav>
       </header>
 
@@ -24,6 +26,7 @@ function App() {
           <Route path="/sessions" element={<Sessions />} />
           <Route path="/sessions/:id" element={<SessionDetail />} />
           <Route path="/about" element={<About />} />
+          <Route path="/fault-library" element={<FaultLibrary />} />
           <Route path="*" element={<Dashboard />} />
         </Routes>
       </main>

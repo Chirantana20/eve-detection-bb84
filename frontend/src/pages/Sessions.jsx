@@ -20,15 +20,13 @@ function Sessions() {
   const [error, setError] = useState('')
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('all')
-  const hasLoadedSessions = useRef(false)
 
   const loadSessions = useCallback(async () => {
-    if (!hasLoadedSessions.current) setLoading(true)
+    setLoading(true)
 
     try {
-      const data = await getSessions()
+      const data = await getSessions({ limit: 500 })
       setSessions(data.items)
-      hasLoadedSessions.current = true
       setError('')
     } catch (requestError) {
       setError(requestError.message)
@@ -38,11 +36,7 @@ function Sessions() {
   }, [])
 
   useEffect(() => {
-    async function fetchSessions() {
-      await loadSessions()
-    }
-
-    fetchSessions()
+    loadSessions()
   }, [loadSessions])
 
   const visibleSessions = useMemo(() => sessions
@@ -95,30 +89,32 @@ function Sessions() {
       ) : visibleSessions.length === 0 ? (
         <p className="mt-8 text-slate-600">No sessions found.</p>
       ) : (
-        <div className="mt-6 max-h-[560px] overflow-auto rounded-2xl border border-slate-200 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
-          <table className="min-w-full text-left text-sm">
-            <thead className="sticky top-0 z-10 bg-slate-50 text-slate-600 shadow-sm">
-              <tr>
-                <th className="px-4 py-3 font-semibold" scope="col">Session ID</th>
-                <th className="px-4 py-3 font-semibold" scope="col">Predicted Class</th>
-                <th className="px-4 py-3 font-semibold" scope="col">Threat</th>
-                <th className="px-4 py-3 font-semibold" scope="col">Confidence</th>
-                <th className="px-4 py-3 font-semibold" scope="col">Timestamp (IST)</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-700">
-              {visibleSessions.map((session) => (
-                <tr className="cursor-pointer transition hover:bg-indigo-50 focus:bg-indigo-50 focus:outline-none" key={session.id} onClick={() => openSession(session.id)} onKeyDown={(event) => handleRowKeyDown(event, session.id)} role="link" tabIndex={0}>
-                  <td className="whitespace-nowrap px-4 py-3 font-medium text-slate-900">#{session.id}</td>
-                  <td className="whitespace-nowrap px-4 py-3"><span className="rounded-full bg-indigo-50 px-2.5 py-1 font-medium text-indigo-700">{session.predicted_class}</span></td>
-                  <td className="whitespace-nowrap px-4 py-3"><span className={session.is_threat ? 'rounded-full bg-red-50 px-2.5 py-1 font-medium text-red-700' : 'rounded-full bg-emerald-50 px-2.5 py-1 font-medium text-emerald-700'}>{session.is_threat ? 'Threat' : 'Normal'}</span></td>
-                  <td className="whitespace-nowrap px-4 py-3">{Number.isFinite(session.confidence) ? `${(session.confidence * 100).toFixed(1)}%` : 'Unavailable'}</td>
-                  <td className="whitespace-nowrap px-4 py-3">{formatIndianDateTime(session.created_at)}</td>
+        <>
+          <div className="mt-6 max-h-[560px] overflow-auto rounded-2xl border border-slate-200 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
+            <table className="min-w-full text-left text-sm">
+              <thead className="sticky top-0 z-10 bg-slate-50 text-slate-600 shadow-sm">
+                <tr>
+                  <th className="px-4 py-3 font-semibold" scope="col">Session ID</th>
+                  <th className="px-4 py-3 font-semibold" scope="col">Predicted Class</th>
+                  <th className="px-4 py-3 font-semibold" scope="col">Threat</th>
+                  <th className="px-4 py-3 font-semibold" scope="col">Confidence</th>
+                  <th className="px-4 py-3 font-semibold" scope="col">Timestamp (IST)</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                {visibleSessions.map((session) => (
+                  <tr className="cursor-pointer transition hover:bg-indigo-50 focus:bg-indigo-50 focus:outline-none" key={session.id} onClick={() => openSession(session.id)} onKeyDown={(event) => handleRowKeyDown(event, session.id)} role="link" tabIndex={0}>
+                    <td className="whitespace-nowrap px-4 py-3 font-medium text-slate-900">#{session.id}</td>
+                    <td className="whitespace-nowrap px-4 py-3"><span className="rounded-full bg-indigo-50 px-2.5 py-1 font-medium text-indigo-700">{session.predicted_class}</span></td>
+                    <td className="whitespace-nowrap px-4 py-3"><span className={session.is_threat ? 'rounded-full bg-red-50 px-2.5 py-1 font-medium text-red-700' : 'rounded-full bg-emerald-50 px-2.5 py-1 font-medium text-emerald-700'}>{session.is_threat ? 'Threat' : 'Normal'}</span></td>
+                    <td className="whitespace-nowrap px-4 py-3">{Number.isFinite(session.confidence) ? `${(session.confidence * 100).toFixed(1)}%` : 'Unavailable'}</td>
+                    <td className="whitespace-nowrap px-4 py-3">{formatIndianDateTime(session.created_at)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </section>
   )
