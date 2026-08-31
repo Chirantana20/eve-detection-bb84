@@ -1,5 +1,6 @@
 import { NavLink, Route, Routes } from 'react-router-dom'
 import About from './pages/About.jsx'
+import BB84Demo from './pages/BB84Demo.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import SessionDetail from './pages/SessionDetail.jsx'
 import Sessions from './pages/Sessions.jsx'
@@ -17,6 +18,7 @@ function App() {
           <NavLink to="/sessions">Sessions</NavLink>
           <NavLink to="/about">About</NavLink>
           <NavLink to="/fault-library">Fault Library</NavLink>
+          <NavLink to="/demo">Live BB84 Demo</NavLink>
         </nav>
       </header>
 
@@ -27,6 +29,7 @@ function App() {
           <Route path="/sessions/:id" element={<SessionDetail />} />
           <Route path="/about" element={<About />} />
           <Route path="/fault-library" element={<FaultLibrary />} />
+          <Route path="/demo" element={<BB84Demo />} />
           <Route path="*" element={<Dashboard />} />
         </Routes>
       </main>

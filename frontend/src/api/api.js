@@ -56,3 +56,16 @@ export async function getSession(id) {
     throw new Error(`Unable to retrieve session ${id}: ${getErrorMessage(error, 'Request failed')}`, { cause: error })
   }
 }
+
+export async function runBB84Demo({ nBits, evePresent, seed }) {
+  try {
+    const response = await api.post('/demo/bb84', {
+      n_bits: nBits,
+      eve_present: evePresent,
+      seed: seed ?? null,
+    })
+    return response.data
+  } catch (error) {
+    throw new Error(`Unable to run BB84 demo: ${getErrorMessage(error, 'Request failed')}`, { cause: error })
+  }
+}

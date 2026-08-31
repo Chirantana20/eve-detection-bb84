@@ -59,3 +59,33 @@ class SimulateStatusResponse(BaseModel):
     running: bool
     interval_seconds: int
     message: str
+
+
+class BB84DemoRequest(BaseModel):
+    n_bits: int = 20
+    eve_present: bool = False
+    seed: Optional[int] = None
+
+
+class QubitTraceSchema(BaseModel):
+    index: int
+    alice_bit: int
+    alice_basis: str
+    eve_basis: Optional[str] = None
+    eve_bit: Optional[int] = None
+    bob_basis: str
+    bob_bit: int
+    sifted: bool
+    mismatch: Optional[bool] = None
+
+
+class BB84DemoResponse(BaseModel):
+    n_bits: int
+    eve_present: bool
+    qubits: list[QubitTraceSchema]
+    alice_key: str
+    bob_key: str
+    sifted_length: int
+    qber: float
+    eve_detected: bool
+    detection_threshold: float

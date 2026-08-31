@@ -12,7 +12,7 @@ Run with:
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import sessions, stats
+from app.api import demo, sessions, stats
 from app.db.session import create_db_and_tables
 
 app = FastAPI(
@@ -25,12 +25,13 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
 app.include_router(sessions.router)
 app.include_router(stats.router)
+app.include_router(demo.router)
 
 
 @app.on_event("startup")
